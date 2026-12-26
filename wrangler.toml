@@ -10,7 +10,7 @@ not_found_handling = "single-page-application"
 [[d1_databases]]
 binding = "DB"
 database_name = "google-account-manager"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "f2dc67bb-c63c-4646-9c69-7ef873988b74"
 
 [vars]
 TEAM_DOMAIN = "REPLACE_WITH_CLOUDFLARE_TEAM_NAME"

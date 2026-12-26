@@ -1,42 +1,37 @@
 # Google Account Manager
 
-A local-first macOS app for organizing accounts you legitimately own.
+A single-user web app for organizing Google accounts the owner legitimately controls.
 
-## Privacy model
+## Architecture
 
-- Account metadata is stored locally in an SQLite database under the user's Application Support directory.
-- Passwords, when the user chooses to save them, are stored in macOS Keychain. They are never written to the database or source repository.
-- No account records, passwords, authentication codes, tokens, or backups are uploaded to GitHub.
-- The app works offline for viewing and managing locally stored account records.
-- Signup assistance only opens the official Google signup page. The user completes signup and authentication manually.
-- One-time verification codes are not collected or stored.
+- Cloudflare Workers serves the API and static web interface.
+- Cloudflare D1 stores account metadata: email, alias, creation date, status, and memo.
+- Cloudflare Access restricts the site to the owner's Cloudflare login email.
+- The Worker validates the Cloudflare Access JWT and checks the configured allowed email.
+- Passwords, one-time codes, and Google authentication tokens are not stored.
+- GitHub contains source code only. Never commit account records, secrets, or database exports.
 
-## Features planned
+## Current web app
 
-- Add, edit, search, and delete account records.
-- Optional password storage using Keychain.
-- Local export/import backup.
-- Open official Google account and signup pages.
-- Offline-first account list.
+- Responsive interface for Mac and iPhone browsers.
+- Add, edit, search, and delete account metadata.
+- D1 schema: `worker/schema.sql`
+- Worker API: `worker/src/index.ts`
+- Static frontend: `web/`
+- Cloudflare configuration template: `wrangler.toml`
 
-## Build and install
+## Deployment setup
 
-Requires macOS 14 or later and Xcode Command Line Tools (Swift).
+The repository is the source of truth. Before deployment:
 
-For the first installation, run this once in Terminal:
+1. Create a D1 database named `google-account-manager` in the existing Cloudflare account.
+2. Apply `worker/schema.sql` to that database.
+3. Replace the placeholders in `wrangler.toml` with the D1 database ID, Cloudflare Access team name, Access application audience, and the owner's Cloudflare login email.
+4. Configure a Cloudflare Access self-hosted application for the deployed hostname. Allow only the owner's login email.
+5. Deploy the Worker and static assets using Wrangler.
 
-```sh
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kyongtai/google-account-manager/main/scripts/first_install.sh)"
-```
+Do not put Cloudflare API tokens or other secrets in GitHub. Configure secrets through the Cloudflare dashboard or Wrangler secrets.
 
-The app is installed at `/Applications/Google Account Manager.app`. After installation, use the **업데이트** button in the app. It fetches the latest `main` branch, rebuilds locally, replaces the installed app, and launches it again. Update logs are saved to `~/Library/Logs/GoogleAccountManager-update.log`.
+## Legacy macOS prototype
 
-## Data locations
-
-The app stores its database in:
-`~/Library/Application Support/GoogleAccountManager/accounts.sqlite`
-
-Keychain entries use the service name:
-`com.kyongtai.GoogleAccountManager`
-
-Backups are created only when the user explicitly exports them.
+The original Swift/macOS prototype and its build scripts remain in the repository for reference. The active direction is the Cloudflare web app; the macOS prototype is not required for web deployment.

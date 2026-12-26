@@ -81,7 +81,7 @@ struct ContentView: View {
                 NSApp.terminate(nil)
             }
         } catch {
-            model.errorMessage = "업데이트를 시작하지 못했습니다: \\(error.localizedDescription)"
+            model.errorMessage = "업데이트를 시작하지 못했습니다: \(error.localizedDescription)"
         }
     }
 }

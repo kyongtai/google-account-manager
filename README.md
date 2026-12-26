@@ -19,16 +19,17 @@ A local-first macOS app for organizing accounts you legitimately own.
 - Open official Google account and signup pages.
 - Offline-first account list.
 
-## Build
+## Build and install
 
-Requires macOS 14 or later and Xcode 15 or later.
+Requires macOS 14 or later and Xcode Command Line Tools (Swift).
 
-Open the project in Xcode after generating the Xcode project, or build the Swift package:
+For the first installation, run this once in Terminal:
 
 ```sh
-swift build
-swift run
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kyongtai/google-account-manager/main/scripts/first_install.sh)"
 ```
+
+The app is installed at `/Applications/Google Account Manager.app`. After installation, use the **업데이트** button in the app. It fetches the latest `main` branch, rebuilds locally, replaces the installed app, and launches it again. Update logs are saved to `~/Library/Logs/GoogleAccountManager-update.log`.
 
 ## Data locations
 

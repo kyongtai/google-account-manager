@@ -1,0 +1,9 @@
+.build/
+.DS_Store
+*.xcuserstate
+xcuserdata/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.backup

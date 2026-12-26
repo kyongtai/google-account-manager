@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Google Account Manager</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div><p class="eyebrow">PERSONAL WORKSPACE</p><h1>Google Account Manager</h1><p class="sub">내 Google 계정을 한곳에서 관리합니다.</p></div>
+      <span id="connection" class="status">연결 확인 중</span>
+    </header>
+    <section class="summary"><div><span>등록 계정</span><strong id="total">—</strong></div><div><span>사용 중</span><strong id="active">—</strong></div></section>
+    <section class="toolbar"><input id="search" type="search" placeholder="이메일 또는 별칭 검색"><button id="add">계정 추가</button></section>
+    <section id="editor" class="panel hidden">
+      <h2 id="editor-title">계정 추가</h2>
+      <form id="account-form">
+        <input type="hidden" id="account-id">
+        <label>이메일<input id="email" type="email" required autocomplete="off"></label>
+        <label>별칭<input id="alias" maxlength="80" placeholder="예: MORO WAVES"></label>
+        <div class="two"><label>등록일<input id="created" type="date"></label><label>상태<select id="status"><option value="active">사용 중</option><option value="paused">보류</option><option value="closed">사용 종료</option></select></label></div>
+        <label>메모<textarea id="memo" rows="3" maxlength="1000"></textarea></label>
+        <div class="actions"><button type="button" class="secondary" id="cancel">취소</button><button type="submit">저장</button></div>
+      </form>
+    </section>
+    <section id="list" class="list"><p class="empty">계정 정보를 불러오는 중입니다.</p></section>
+    <footer>계정 정보는 본인 전용 Cloudflare 환경에 저장됩니다. 비밀번호와 인증 코드는 저장하지 않습니다.</footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

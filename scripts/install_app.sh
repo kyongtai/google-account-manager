@@ -15,8 +15,8 @@ osascript -e 'tell application "Google Account Manager" to quit' >/dev/null 2>&1
 sleep 1
 
 echo "Applications에 설치"
-rm -rf "$TARGET"
-ditto "$APP" "$TARGET"
+sudo rm -rf "$TARGET"
+sudo ditto "$APP" "$TARGET"
 
 echo "설치 완료"
 open "$TARGET"

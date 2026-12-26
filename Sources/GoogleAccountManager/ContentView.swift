@@ -11,6 +11,7 @@ struct ContentView: View {
                 Spacer()
                 Button("Google 가입 페이지") { model.openSignup() }
                 Button("Google 계정") { model.openAccount() }
+                Button("업데이트") { startAppUpdate() }
                 Button { model.editingAccount = nil; model.showingEditor = true }
                     label: { Label("계정 추가", systemImage: "plus") }.buttonStyle(.borderedProminent)
             }.padding()
@@ -55,6 +56,33 @@ struct ContentView: View {
         .alert("오류", isPresented: Binding(get: { model.errorMessage != nil }, set: { if !$0 { model.errorMessage = nil } })) {
             Button("확인", role: .cancel) { model.errorMessage = nil }
         } message: { Text(model.errorMessage ?? "") }
+    }
+
+    private func startAppUpdate() {
+        let home = FileManager.default.homeDirectoryForCurrentUser
+        let repoURL = home.appendingPathComponent("google-account-manager", isDirectory: true)
+        let scriptURL = repoURL.appendingPathComponent("scripts/update_app.sh")
+        guard FileManager.default.fileExists(atPath: scriptURL.path) else {
+            model.errorMessage = "업데이트용 프로젝트 폴더를 찾을 수 없습니다. ~/google-account-manager 경로에 프로젝트가 설치되어 있는지 확인하세요."
+            return
+        }
+        do {
+            let logURL = home.appendingPathComponent("Library/Logs/GoogleAccountManager-update.log")
+            FileManager.default.createFile(atPath: logURL.path, contents: nil)
+            let output = try FileHandle(forWritingTo: logURL)
+            let process = Process()
+            process.executableURL = URL(fileURLWithPath: "/bin/bash")
+            process.arguments = [scriptURL.path]
+            process.currentDirectoryURL = repoURL
+            process.standardOutput = output
+            process.standardError = output
+            try process.run()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) {
+                NSApp.terminate(nil)
+            }
+        } catch {
+            model.errorMessage = "업데이트를 시작하지 못했습니다: \\(error.localizedDescription)"
+        }
     }
 }
 private struct AccountEditor: View {
